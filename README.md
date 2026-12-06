@@ -5,10 +5,9 @@
 
 # blades<sup>✨</sup>
 
-![][V] ![][NEXT_V] ![][LIC] [![][X]][X_URL] [![][B]][B_URL] [![][M]][M_URL] [![][D]][D_URL]
+![][V] ![][LIC] [![][X]][X_URL] [![][B]][B_URL] [![][M]][M_URL] [![][D]][D_URL]
 
 [V]: https://img.shields.io/npm/v/@sveti/blades?label=&color=brightgreen
-[NEXT_V]: https://img.shields.io/github/v/release/open-sveti/blades?include_prereleases&label=^&labelColor=blue&color=blue
 [LIC]: https://img.shields.io/badge/MIT-gray
 [X]: https://img.shields.io/badge/112-white?logo=x&style=social
 [X_URL]: https://x.com/BladesCSS
