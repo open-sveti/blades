@@ -10,11 +10,11 @@
 [V]: https://img.shields.io/npm/v/@sveti/blades?label=&color=brightgreen
 [NEXT_V]: https://img.shields.io/github/v/release/open-sveti/blades?include_prereleases&label=^&labelColor=blue&color=blue
 [LIC]: https://img.shields.io/badge/MIT-gray
-[X]: https://img.shields.io/badge/101-white?logo=x&style=social
+[X]: https://img.shields.io/badge/112-white?logo=x&style=social
 [X_URL]: https://x.com/BladesCSS
 [B]: https://img.shields.io/bluesky/followers/blades.dev?label=
 [B_URL]: https://bsky.app/profile/blades.dev
-[M]: https://img.shields.io/mastodon/follow/117487235444867518?label=NEW
+[M]: https://img.shields.io/mastodon/follow/117487235444867518?label=
 [M_URL]: https://mastodon.social/@BladesCSS
 [D]: https://img.shields.io/badge/%23blades-white?logo=discord&style=social
 [D_URL]: https://discord.gg/mg8f26C
