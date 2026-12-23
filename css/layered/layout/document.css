@@ -28,4 +28,13 @@
   tab-size: 4;
 }
 
+body {
+  width: 100%;
+  margin: 0;
+}
+
+main {
+  display: block;
+}
+
 }
