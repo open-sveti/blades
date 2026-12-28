@@ -2,6 +2,6 @@ _includes/package-lock.json
 .DS_Store
 *.log
 css/*.canonical.*
-css/*.unmin.*
+css/*.comparable.*
 css/layered/**/_*.css
 node_modules/
