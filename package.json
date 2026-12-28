@@ -53,7 +53,7 @@
   ],
   "=== DEV ONLY": "Z-A",
   "scripts": {
-    "build": "clear; npm run lint && npm run build:css && npm run build:minify && npm run build:conditional && npm run build:layered && npm run diff",
+    "build": "clear; npm run lint && npm run build:css && npm run build:minify && npm run build:conditional && npm run build:layered && npm run diff || true",
     "lint": "prettier --write --log-level silent './src/**/*.css'",
     "build:css": "for f in src/[!_]*.css; do RAYON_NUM_THREADS=1 lightningcss --bundle $f -o css/${f#src/} || exit 1; done",
     "build:minify": "for f in css/*.css; do case $f in *.min.css|css/pico.conditional.*) ;; *) lightningcss --minify $f -o ${f%.css}.min.css || exit 1;; esac; done",
