@@ -41,7 +41,7 @@ dialog {
   color: var(--pico-color);
 
   /* Content */
-  > article {
+  :where(&, & > form) > article {
     width: 100%;
     max-height: calc(100vh - var(--pico-spacing) * 2);
     margin: var(--pico-spacing);
@@ -138,7 +138,7 @@ dialog {
 /* Animations */
 :where(.modal-is-opening, .modal-is-closing) dialog {
   &,
-  > article {
+  :where(&, & > form) > article {
     animation-timing-function: ease-in-out;
     animation-fill-mode: both;
   }
@@ -147,7 +147,7 @@ dialog {
   animation-duration: 0.8s;
   animation-name: modal-overlay;
 
-  > article {
+  :where(&, & > form) > article {
     animation-delay: 0.2s;
     animation-duration: 0.2s;
     animation-name: modal;
@@ -156,7 +156,7 @@ dialog {
 
 .modal-is-closing dialog {
   &,
-  > article {
+  :where(&, & > form) > article {
     animation-delay: 0s;
     animation-direction: reverse;
   }

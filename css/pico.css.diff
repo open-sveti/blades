@@ -556,12 +556,12 @@
 +img:not([height]) {
    max-width: 100%;
    height: auto;
-+}
-+
-+img {
-+  border-style: none;
  }
  
++img {
++  border-style: none;
++}
++
  :where(svg:not([fill])) {
    fill: currentColor;
  }
@@ -599,9 +599,11 @@
    margin: 0;
    margin-bottom: var(--pico-spacing);
    border: 0;
-   margin-top: calc(var(--pico-spacing) * .25);
- }
  
+ label > :where(input, select, textarea) {
+   margin-top: calc(var(--pico-spacing) * .25);
++}
++
 +:where(:scope), :host {
 +  --pico-icon-checkbox: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(255, 255, 255)' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
 +  --pico-icon-minus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(255, 255, 255)' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='5' y1='12' x2='19' y2='12'%3E%3C/line%3E%3C/svg%3E");
@@ -612,11 +614,9 @@
 +  --pico-switch-checked-background-color: var(--pico-primary-background);
 +  --pico-switch-color: #fff;
 +  --pico-switch-thumb-box-shadow: 0 0 0 #0000;
-+}
-+
+ }
+ 
  label:has([type="checkbox"], [type="radio"]) {
-   cursor: pointer;
-   width: fit-content;
    border: 0;
  }
  
@@ -886,28 +886,96 @@
    --pico-scrollbar-width: 0px;
  }
  
+   inset: 0;
  }
  
- dialog > article > footer {
+-dialog > article {
++:where(dialog, dialog > form) > article {
+   width: 100%;
+   max-height: calc(100vh - var(--pico-spacing) * 2);
+   margin: var(--pico-spacing);
+ }
+ 
+ @media (width >= 576px) {
+-  dialog > article {
++  :where(dialog, dialog > form) > article {
+     max-width: 510px;
+   }
+ }
+ 
+ @media (width >= 768px) {
+-  dialog > article {
++  :where(dialog, dialog > form) > article {
+     max-width: 700px;
+   }
+ }
+ 
+-dialog > article > header > * {
++:where(dialog, dialog > form) > article > header > * {
+   margin-bottom: 0;
+ }
+ 
+-dialog > article > header .close, dialog > article > header :is(a, button)[rel="prev"] {
++:where(dialog, dialog > form) > article > header .close, :where(dialog, dialog > form) > article > header :is(a, button)[rel="prev"] {
+   margin: 0;
+   margin-left: var(--pico-spacing);
+   float: right;
+   padding: 0;
+ }
+ 
+-dialog > article > footer {
 -  text-align: right;
++:where(dialog, dialog > form) > article > footer {
 +  text-align: end;
  }
  
- dialog > article > footer button, dialog > article > footer [role="button"] {
+-dialog > article > footer button, dialog > article > footer [role="button"] {
++:where(dialog, dialog > form) > article > footer button, :where(dialog, dialog > form) > article > footer [role="button"] {
+   margin-bottom: 0;
  }
  
- :where(.modal-is-opening, .modal-is-closing) dialog, :where(.modal-is-opening, .modal-is-closing) dialog > article {
+-dialog > article > footer button:not(:first-of-type), dialog > article > footer [role="button"]:not(:first-of-type) {
++:where(dialog, dialog > form) > article > footer button:not(:first-of-type), :where(dialog, dialog > form) > article > footer [role="button"]:not(:first-of-type) {
+   margin-left: calc(var(--pico-spacing) * .5);
+ }
+ 
+-dialog > article .close, dialog > article :is(a, button)[rel="prev"] {
++:where(dialog, dialog > form) > article .close, :where(dialog, dialog > form) > article :is(a, button)[rel="prev"] {
+   width: 1rem;
+   height: 1rem;
+   margin-top: calc(var(--pico-spacing) * -1);
+   display: block;
+ }
+ 
+-dialog > article .close:is([aria-current]:not([aria-current="false"]), :hover, :active, :focus), dialog > article :is(a, button)[rel="prev"]:is([aria-current]:not([aria-current="false"]), :hover, :active, :focus) {
++:where(dialog, dialog > form) > article .close:is([aria-current]:not([aria-current="false"]), :hover, :active, :focus), :where(dialog, dialog > form) > article :is(a, button)[rel="prev"]:is([aria-current]:not([aria-current="false"]), :hover, :active, :focus) {
+   opacity: 1;
+ }
+ 
+   touch-action: auto;
+ }
+ 
+-:where(.modal-is-opening, .modal-is-closing) dialog, :where(.modal-is-opening, .modal-is-closing) dialog > article {
 -  animation-duration: .2s;
++:where(.modal-is-opening, .modal-is-closing) dialog, :where(:where(.modal-is-opening, .modal-is-closing) dialog, :where(.modal-is-opening, .modal-is-closing) dialog > form) > article {
    animation-timing-function: ease-in-out;
    animation-fill-mode: both;
  }
+   animation-duration: .8s;
+ }
  
- :where(.modal-is-opening, .modal-is-closing) dialog > article {
+-:where(.modal-is-opening, .modal-is-closing) dialog > article {
++:where(:where(.modal-is-opening, .modal-is-closing) dialog, :where(.modal-is-opening, .modal-is-closing) dialog > form) > article {
    animation-name: modal;
 +  animation-duration: .2s;
    animation-delay: .2s;
  }
  
+-.modal-is-closing dialog, .modal-is-closing dialog > article {
++.modal-is-closing dialog, :where(.modal-is-closing dialog, .modal-is-closing dialog > form) > article {
+   animation-direction: reverse;
+   animation-delay: 0s;
+ }
    }
  }
  
@@ -935,17 +1003,17 @@
  progress {
    vertical-align: baseline;
    -webkit-appearance: none;
-   100% {
-     background-position: -200% 0;
    }
-+}
-+
+ }
+ 
 +:where(:scope, [data-theme="light"], [data-theme="dark"]), :host {
 +  --pico-tooltip-background-color: var(--pico-contrast-background);
 +  --pico-tooltip-color: var(--pico-contrast-inverse);
- }
- 
++}
++
  [data-tooltip] {
+   position: relative;
+ }
    cursor: not-allowed;
  }
  
