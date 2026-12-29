@@ -62,7 +62,7 @@
     "build:layered:css": "for d in pico blades; do for f in $(find src/$d -name '_*.css' ! -path src/$d/_index.css); do o=css/layered/${f#src/$d/}; mkdir -p ${o%/*} && RAYON_NUM_THREADS=1 lightningcss --bundle $f -o $o || exit 1; done; done",
     "build:layered:wrap": "for f in css/blades.css css/blades.min.css $(find css/layered -name '_*.css'); do case $f in css/blades*) n=${f##*/}; o=css/layered/${n%%.*}.layered.${n#*.};; *) d=${f%/*}; n=${f##*/_}; [ $n = index.css ] && o=$d.css || o=$d/$n;; esac; { printf '@layer blades {\\n'; cat $f; printf '\\n}\\n'; } > $o || exit 1; done",
     "prediff": "node scripts/prediff.js",
-    "diff": "diff -u --label @picocss/pico/css/pico.css --label @sveti/blades/css/pico.css css/pico.canonical.css css/pico.comparable.css > css/pico.css.diff",
+    "diff": "diff -u --label @picocss/pico/css/pico.css --label @sveti/blades/css/pico.css css/pico.canonical.css css/pico.comparable.css | sed '/^@@/d' > css/pico.css.diff",
     "prepublishOnly": "npm run build"
   },
   "publishConfig": {
