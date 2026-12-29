@@ -1935,7 +1935,7 @@ dialog {
   position: fixed;
   inset: 0;
 
-  & > article {
+  :where(&, & > form) > article {
     width: 100%;
     max-height: calc(100vh - var(--pico-spacing) * 2);
     margin: var(--pico-spacing);
@@ -2013,26 +2013,24 @@ dialog {
   }
 }
 
-:where(.modal-is-opening, .modal-is-closing) {
-  & dialog, & dialog > article {
-    animation-duration: .2s;
+:where(.modal-is-opening, .modal-is-closing) dialog {
+  &, :where(&, & > form) > article {
     animation-timing-function: ease-in-out;
     animation-fill-mode: both;
   }
 
-  & dialog {
-    animation-name: modal-overlay;
-    animation-duration: .8s;
+  animation-name: modal-overlay;
+  animation-duration: .8s;
 
-    & > article {
-      animation-name: modal;
-      animation-delay: .2s;
-    }
+  :where(&, & > form) > article {
+    animation-name: modal;
+    animation-duration: .2s;
+    animation-delay: .2s;
   }
 }
 
-.modal-is-closing {
-  & dialog, & dialog > article {
+.modal-is-closing dialog {
+  &, :where(&, & > form) > article {
     animation-direction: reverse;
     animation-delay: 0s;
   }

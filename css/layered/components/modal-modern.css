@@ -2,7 +2,7 @@
 dialog:modal {
   transition: opacity var(--pico-transition);
 
-  & > article {
+  :where(&, & > form) > article {
     transition: transform var(--pico-transition);
   }
 }
@@ -11,7 +11,7 @@ dialog:modal {
   dialog:modal {
     opacity: 0;
 
-    & > article {
+    :where(&, & > form) > article {
       transform: scale(.96);
     }
   }
@@ -37,7 +37,7 @@ dialog:modal[closedby] {
     width: min(700px, calc(100% - var(--pico-spacing) * 2));
   }
 
-  & > article {
+  :where(&, & > form) > article {
     width: 100%;
     max-width: none;
     max-height: calc(100vh - var(--pico-spacing) * 2);

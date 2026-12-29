@@ -1,6 +1,6 @@
 {
   "name": "@sveti/blades",
-  "version": "3.1.6",
+  "version": "3.2.0-alpha.1",
   "style": "./css/blades.css",
   "exports": {
     ".": "./css/blades.css",
