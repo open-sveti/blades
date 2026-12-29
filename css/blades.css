@@ -1950,7 +1950,7 @@ dialog {
   position: fixed;
   inset: 0;
 
-  & > article {
+  :where(&, & > form) > article {
     width: 100%;
     max-height: calc(100vh - var(--pico-spacing) * 2);
     margin: var(--pico-spacing);
@@ -2028,26 +2028,24 @@ dialog {
   }
 }
 
-:where(.modal-is-opening, .modal-is-closing) {
-  & dialog, & dialog > article {
-    animation-duration: .2s;
+:where(.modal-is-opening, .modal-is-closing) dialog {
+  &, :where(&, & > form) > article {
     animation-timing-function: ease-in-out;
     animation-fill-mode: both;
   }
 
-  & dialog {
-    animation-name: modal-overlay;
-    animation-duration: .8s;
+  animation-name: modal-overlay;
+  animation-duration: .8s;
 
-    & > article {
-      animation-name: modal;
-      animation-delay: .2s;
-    }
+  :where(&, & > form) > article {
+    animation-name: modal;
+    animation-duration: .2s;
+    animation-delay: .2s;
   }
 }
 
-.modal-is-closing {
-  & dialog, & dialog > article {
+.modal-is-closing dialog {
+  &, :where(&, & > form) > article {
     animation-direction: reverse;
     animation-delay: 0s;
   }
@@ -2534,7 +2532,7 @@ label:has( > span):has(input:not([type="checkbox"], [type="radio"], [type="range
 dialog:modal {
   transition: opacity var(--pico-transition);
 
-  & > article {
+  :where(&, & > form) > article {
     transition: transform var(--pico-transition);
   }
 }
@@ -2543,7 +2541,7 @@ dialog:modal {
   dialog:modal {
     opacity: 0;
 
-    & > article {
+    :where(&, & > form) > article {
       transform: scale(.96);
     }
   }
@@ -2569,7 +2567,7 @@ dialog:modal[closedby] {
     width: min(700px, calc(100% - var(--pico-spacing) * 2));
   }
 
-  & > article {
+  :where(&, & > form) > article {
     width: 100%;
     max-width: none;
     max-height: calc(100vh - var(--pico-spacing) * 2);
