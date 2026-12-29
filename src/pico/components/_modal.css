@@ -39,107 +39,128 @@ dialog {
   backdrop-filter: var(--pico-modal-overlay-backdrop-filter);
   background-color: var(--pico-modal-overlay-background-color);
   color: var(--pico-color);
-}
-dialog > article {
-  width: 100%;
-  max-height: calc(100vh - var(--pico-spacing) * 2);
-  margin: var(--pico-spacing);
-  overflow: auto;
-}
-@media (min-width: 576px) {
-  dialog > article {
-    max-width: 510px;
+
+  /* Content */
+  > article {
+    width: 100%;
+    max-height: calc(100vh - var(--pico-spacing) * 2);
+    margin: var(--pico-spacing);
+    overflow: auto;
+
+    @media (min-width: 576px) {
+      max-width: 510px;
+    }
+
+    @media (min-width: 768px) {
+      max-width: 700px;
+    }
+
+    > header {
+      > * {
+        margin-bottom: 0;
+      }
+
+      .close,
+      :is(a, button)[rel="prev"] {
+        margin: 0;
+        margin-left: var(--pico-spacing);
+        padding: 0;
+        float: right;
+      }
+    }
+
+    > footer {
+      text-align: end;
+
+      button,
+      [role="button"] {
+        margin-bottom: 0;
+      }
+
+      /* Sibling rule instead of nesting &:not(:first-of-type) to avoid raising button specificity to [role="button"] */
+      button:not(:first-of-type),
+      [role="button"]:not(:first-of-type) {
+        margin-left: calc(var(--pico-spacing) * 0.5);
+      }
+    }
+
+    /* Close icon */
+    .close,
+    :is(a, button)[rel="prev"] {
+      display: block;
+      width: 1rem;
+      height: 1rem;
+      margin-top: calc(var(--pico-spacing) * -1);
+      margin-bottom: var(--pico-spacing);
+      margin-left: auto;
+      border: none;
+      background-image: var(--pico-icon-close);
+      background-position: center;
+      background-size: auto 1rem;
+      background-repeat: no-repeat;
+      background-color: transparent;
+      opacity: 0.5;
+      transition: opacity var(--pico-transition);
+    }
+
+    /* Sibling rule instead of nesting &:is(...) to avoid raising .close specificity to :is(a, button)[rel="prev"] */
+    .close:is([aria-current]:not([aria-current="false"]), :hover, :active, :focus),
+    :is(a, button)[rel="prev"]:is(
+        [aria-current]:not([aria-current="false"]),
+        :hover,
+        :active,
+        :focus
+      ) {
+      opacity: 1;
+    }
   }
-}
-@media (min-width: 768px) {
-  dialog > article {
-    max-width: 700px;
+
+  /* Closed state */
+  &:not([open]),
+  &[open="false"] {
+    display: none;
   }
-}
-dialog > article > header > * {
-  margin-bottom: 0;
-}
-dialog > article > header .close,
-dialog > article > header :is(a, button)[rel="prev"] {
-  margin: 0;
-  margin-left: var(--pico-spacing);
-  padding: 0;
-  float: right;
-}
-dialog > article > footer {
-  text-align: end;
-}
-dialog > article > footer button,
-dialog > article > footer [role="button"] {
-  margin-bottom: 0;
-}
-dialog > article > footer button:not(:first-of-type),
-dialog > article > footer [role="button"]:not(:first-of-type) {
-  margin-left: calc(var(--pico-spacing) * 0.5);
-}
-dialog > article .close,
-dialog > article :is(a, button)[rel="prev"] {
-  display: block;
-  width: 1rem;
-  height: 1rem;
-  margin-top: calc(var(--pico-spacing) * -1);
-  margin-bottom: var(--pico-spacing);
-  margin-left: auto;
-  border: none;
-  background-image: var(--pico-icon-close);
-  background-position: center;
-  background-size: auto 1rem;
-  background-repeat: no-repeat;
-  background-color: transparent;
-  opacity: 0.5;
-  transition: opacity var(--pico-transition);
-}
-dialog > article .close:is([aria-current]:not([aria-current="false"]), :hover, :active, :focus),
-dialog
-  > article
-  :is(a, button)[rel="prev"]:is(
-    [aria-current]:not([aria-current="false"]),
-    :hover,
-    :active,
-    :focus
-  ) {
-  opacity: 1;
-}
-dialog:not([open]),
-dialog[open="false"] {
-  display: none;
 }
 
+/* Utilities */
 .modal-is-open {
   padding-right: var(--pico-scrollbar-width, 0px);
   overflow: hidden;
   pointer-events: none;
   touch-action: none;
-}
-.modal-is-open dialog {
-  pointer-events: auto;
-  touch-action: auto;
+
+  dialog {
+    pointer-events: auto;
+    touch-action: auto;
+  }
 }
 
-:where(.modal-is-opening, .modal-is-closing) dialog,
-:where(.modal-is-opening, .modal-is-closing) dialog > article {
-  animation-duration: 0.2s;
-  animation-timing-function: ease-in-out;
-  animation-fill-mode: both;
-}
-:where(.modal-is-opening, .modal-is-closing) dialog {
-  animation-duration: 0.8s;
-  animation-name: modal-overlay;
-}
-:where(.modal-is-opening, .modal-is-closing) dialog > article {
-  animation-delay: 0.2s;
-  animation-name: modal;
+/* Animations */
+:where(.modal-is-opening, .modal-is-closing) {
+  dialog,
+  dialog > article {
+    animation-duration: 0.2s;
+    animation-timing-function: ease-in-out;
+    animation-fill-mode: both;
+  }
+
+  dialog {
+    animation-duration: 0.8s;
+    animation-name: modal-overlay;
+
+    > article {
+      animation-delay: 0.2s;
+      animation-name: modal;
+    }
+  }
 }
 
-.modal-is-closing dialog,
-.modal-is-closing dialog > article {
-  animation-delay: 0s;
-  animation-direction: reverse;
+.modal-is-closing {
+  dialog,
+  dialog > article {
+    animation-delay: 0s;
+    animation-direction: reverse;
+  }
 }
 
 @keyframes modal-overlay {
