@@ -136,28 +136,27 @@ dialog {
 }
 
 /* Animations */
-:where(.modal-is-opening, .modal-is-closing) {
-  dialog,
-  dialog > article {
-    animation-duration: 0.2s;
+:where(.modal-is-opening, .modal-is-closing) dialog {
+  &,
+  > article {
     animation-timing-function: ease-in-out;
     animation-fill-mode: both;
   }
 
-  dialog {
-    animation-duration: 0.8s;
-    animation-name: modal-overlay;
+  /* Keep it here to minimize diffs with canonical Pico version */
+  animation-duration: 0.8s;
+  animation-name: modal-overlay;
 
-    > article {
-      animation-delay: 0.2s;
-      animation-name: modal;
-    }
+  > article {
+    animation-delay: 0.2s;
+    animation-duration: 0.2s;
+    animation-name: modal;
   }
 }
 
-.modal-is-closing {
-  dialog,
-  dialog > article {
+.modal-is-closing dialog {
+  &,
+  > article {
     animation-delay: 0s;
     animation-direction: reverse;
   }
