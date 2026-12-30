@@ -1,5 +1,6 @@
 /***
-<big>The classic modal component with graceful spacings across devices and viewports, using the semantic HTML tag `<dialog>`.</big>
+<big>The classic modal component with graceful spacings across devices and viewports, using the semantic HTML tag `<dialog>`.
+Now CSS-only!</big>
 
 ## Variables
 ***/
@@ -21,7 +22,7 @@
   --pico-scrollbar-width: 0px;
 }
 /***
-## Markup
+## Syntax
 
 Modals are built with `<dialog>` as a wrapper and `<article>` for the modal content.
 ***/
@@ -29,6 +30,7 @@ dialog {
   display: flex;
   z-index: 999;
   position: fixed;
+  /*** <!-- ***/
   top: 0;
   right: 0;
   bottom: 0;
@@ -45,8 +47,11 @@ dialog {
   backdrop-filter: var(--pico-modal-overlay-backdrop-filter);
   background-color: var(--pico-modal-overlay-background-color);
   color: var(--pico-color);
+  /*** -->
 
-  /* Content */
+  <mark>NEW:</mark>
+  Content can be either directly an `<article>`, or a `<form>` containing an `<article>`.
+  ***/
   :where(&, & > form) > article {
     width: 100%;
     max-height: calc(100vh - var(--pico-spacing) * 2);
