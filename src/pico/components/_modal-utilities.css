@@ -1,0 +1,57 @@
+/***
+## Legacy modal utilities
+
+Read more: https://picocss.com/docs/modal#demo
+***/
+.modal-is-open {
+  padding-right: var(--pico-scrollbar-width, 0px);
+  overflow: hidden;
+  pointer-events: none;
+  touch-action: none;
+
+  dialog {
+    pointer-events: auto;
+    touch-action: auto;
+  }
+}
+
+/* Animations */
+:where(.modal-is-opening, .modal-is-closing) dialog {
+  &,
+  :where(&, & > form) > article {
+    animation-timing-function: ease-in-out;
+    animation-fill-mode: both;
+  }
+
+  /* Keep it here to minimize diffs with canonical Pico version */
+  animation-duration: 0.8s;
+  animation-name: modal-overlay;
+
+  :where(&, & > form) > article {
+    animation-delay: 0.2s;
+    animation-duration: 0.2s;
+    animation-name: modal;
+  }
+}
+
+.modal-is-closing dialog {
+  &,
+  :where(&, & > form) > article {
+    animation-delay: 0s;
+    animation-direction: reverse;
+  }
+}
+
+@keyframes modal-overlay {
+  from {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: transparent;
+  }
+}
+@keyframes modal {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}

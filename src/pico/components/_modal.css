@@ -1,6 +1,9 @@
 /**
  * Modal (<dialog>)
  */
+/***
+<big>The classic modal component with graceful spacings across devices and viewports, using the semantic HTML tag `<dialog>`.</big>
+***/
 :where(:scope),
 :host {
   --pico-modal-overlay-backdrop-filter: blur(0.375rem);
@@ -19,6 +22,7 @@
   --pico-scrollbar-width: 0px;
 }
 
+/*** Modals are built with `<dialog>` as a wrapper and `<article>` for the modal content. ***/
 dialog {
   display: flex;
   z-index: 999;
@@ -60,6 +64,7 @@ dialog {
         margin-bottom: 0;
       }
 
+      /*** Inside `<header>`, `<button rel="prev">` is defined to `float: right;` allowing a close icon to be top aligned with a title. ***/
       .close,
       :is(a, button)[rel="prev"] {
         margin: 0;
@@ -70,6 +75,7 @@ dialog {
     }
 
     > footer {
+      /*** Inside `<footer>`, the content is right aligned by default. ***/
       text-align: end;
 
       button,
@@ -119,59 +125,5 @@ dialog {
   &:not([open]),
   &[open="false"] {
     display: none;
-  }
-}
-
-/* Utilities */
-.modal-is-open {
-  padding-right: var(--pico-scrollbar-width, 0px);
-  overflow: hidden;
-  pointer-events: none;
-  touch-action: none;
-
-  dialog {
-    pointer-events: auto;
-    touch-action: auto;
-  }
-}
-
-/* Animations */
-:where(.modal-is-opening, .modal-is-closing) dialog {
-  &,
-  :where(&, & > form) > article {
-    animation-timing-function: ease-in-out;
-    animation-fill-mode: both;
-  }
-
-  /* Keep it here to minimize diffs with canonical Pico version */
-  animation-duration: 0.8s;
-  animation-name: modal-overlay;
-
-  :where(&, & > form) > article {
-    animation-delay: 0.2s;
-    animation-duration: 0.2s;
-    animation-name: modal;
-  }
-}
-
-.modal-is-closing dialog {
-  &,
-  :where(&, & > form) > article {
-    animation-delay: 0s;
-    animation-direction: reverse;
-  }
-}
-
-@keyframes modal-overlay {
-  from {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    background-color: transparent;
-  }
-}
-@keyframes modal {
-  from {
-    transform: translateY(-100%);
-    opacity: 0;
   }
 }
