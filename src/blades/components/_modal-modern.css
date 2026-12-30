@@ -1,5 +1,4 @@
-/*<!--section:docs-->
-
+/***
 ## CSS-only transitions <mark>NEW</mark>
 
 A `<dialog>` opened with `dialog.showModal()` fades in and its `<article>` zooms in, without JS classes.
@@ -8,8 +7,7 @@ Pico's modal JS (`.modal-is-open`, `.modal-is-opening`, `.modal-is-closing`) sti
 - `dialog.close()` closes it at once, as before.
 - `<dialog open>` in markup and non-modal `dialog.show()` aren't animated.
 - Browsers without `@starting-style`, and reduced motion, open it at once.
-
-```css */
+***/
 dialog:modal {
   transition: opacity var(--pico-transition);
 
@@ -26,8 +24,7 @@ dialog:modal {
     }
   }
 }
-/*```
-
+/***
 ## Open and close without JS <mark>NEW</mark>
 
 The Invoker Commands API lets a `<button>` open and close a dialog with attributes only. Give the button a `command` and a `commandfor` that holds the dialog's `id`:
@@ -68,11 +65,11 @@ The dim and blur are on `::backdrop`, and they fade in over `--pico-transition`.
 - To change the width, set `width` on the dialog with a selector more specific than `dialog:modal[closedby]` (or equally specific and loaded after Blades), such as `dialog:modal[closedby].wide`. Setting `max-width` on the article leaves the box as it is, and a click on the space inside the box does not close the dialog.
 - Browsers without `closedby` support are expected to keep the dialog open on an outside click. The box and backdrop styles still apply, and the fade-in also needs `@starting-style`.
 - If your page locks scroll with `.modal-is-open`, clear the class in a `close` listener too, since the browser can close the dialog without your buttons.
-
-<!--section:code-->```css */
+***/
 dialog:modal[closedby] {
   width: calc(100% - var(--pico-spacing) * 2);
   max-width: none;
+  /*** <!-- ***/
   min-width: 0;
   height: fit-content;
   min-height: 0;
@@ -97,6 +94,7 @@ dialog:modal[closedby] {
     max-height: calc(100dvh - var(--pico-spacing) * 2);
     margin: 0;
   }
+  /*** --> ***/
 
   &::backdrop {
     background: var(--pico-modal-overlay-background-color);

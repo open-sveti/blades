@@ -1,6 +1,4 @@
 /***
-<!-- Modal (<dialog>) -->
-
 <big>The classic modal component with graceful spacings across devices and viewports, using the semantic HTML tag `<dialog>`.</big>
 
 ## Variables
@@ -55,6 +53,7 @@ dialog {
     margin: var(--pico-spacing);
     overflow: auto;
 
+    /*** <!-- ***/
     @media (min-width: 576px) {
       max-width: 510px;
     }
@@ -67,8 +66,10 @@ dialog {
       > * {
         margin-bottom: 0;
       }
+      /*** -->
 
-      /*** Inside `<header>`, `<button rel="prev">` is defined to `float: right;` allowing a close icon to be top aligned with a title. ***/
+      Inside `<header>`, `<button rel="prev">` is defined to `float: right;` allowing a close icon to be top aligned with a title.
+      ***/
       .close,
       :is(a, button)[rel="prev"] {
         margin: 0;
@@ -87,6 +88,8 @@ dialog {
         margin-bottom: 0;
       }
 
+      /*------*/
+
       /* Sibling rule instead of nesting &:not(:first-of-type) to avoid raising button specificity to [role="button"] */
       button:not(:first-of-type),
       [role="button"]:not(:first-of-type) {
@@ -94,7 +97,6 @@ dialog {
       }
     }
 
-    /*** <!-- ***/
     /* Close icon */
     .close,
     :is(a, button)[rel="prev"] {
@@ -132,4 +134,3 @@ dialog {
     display: none;
   }
 }
-/*** --> ***/

@@ -3,6 +3,9 @@
 
 Read more: https://picocss.com/docs/modal#demo
 ***/
+
+/*------*/
+
 .modal-is-open {
   padding-right: var(--pico-scrollbar-width, 0px);
   overflow: hidden;
