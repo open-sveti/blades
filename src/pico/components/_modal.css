@@ -1,8 +1,9 @@
-/**
- * Modal (<dialog>)
- */
 /***
+<!-- Modal (<dialog>) -->
+
 <big>The classic modal component with graceful spacings across devices and viewports, using the semantic HTML tag `<dialog>`.</big>
+
+## Variables
 ***/
 :where(:scope),
 :host {
@@ -21,8 +22,11 @@
 :host {
   --pico-scrollbar-width: 0px;
 }
+/***
+## Markup
 
-/*** Modals are built with `<dialog>` as a wrapper and `<article>` for the modal content. ***/
+Modals are built with `<dialog>` as a wrapper and `<article>` for the modal content.
+***/
 dialog {
   display: flex;
   z-index: 999;
@@ -74,8 +78,8 @@ dialog {
       }
     }
 
+    /*** Inside `<footer>`, the content is right aligned by default. ***/
     > footer {
-      /*** Inside `<footer>`, the content is right aligned by default. ***/
       text-align: end;
 
       button,
@@ -90,6 +94,7 @@ dialog {
       }
     }
 
+    /*** <!-- ***/
     /* Close icon */
     .close,
     :is(a, button)[rel="prev"] {
@@ -127,3 +132,4 @@ dialog {
     display: none;
   }
 }
+/*** --> ***/
