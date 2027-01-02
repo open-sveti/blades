@@ -83,7 +83,8 @@ button:is([aria-current]:not([aria-current="false"])):focus,
 
 [type="submit"],
 [type="reset"],
-[type="button"] {
+[type="button"],
+[role="button"] {
   margin-bottom: var(--pico-spacing);
 }
 
