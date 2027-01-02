@@ -525,6 +525,19 @@
  }
  
  .overflow-auto {
+   --pico-color: var(--pico-h6-color);
+ }
+ 
+-:where(article, address, blockquote, dl, figure, form, ol, p, pre, table, ul) ~ :is(h1, h2, h3, h4, h5, h6) {
++:is(h1, h2, h3, h4, h5, h6) {
+   margin-top: var(--pico-typography-spacing-top);
++}
++
++:is(h1, h2, h3, h4, h5, h6):first-child, :is(h1, h2, h3, h4, h5, h6) + :is(h1, h2, h3, h4, h5, h6) {
++  margin-top: 0;
+ }
+ 
+ p, hgroup {
    background-color: var(--pico-background-color);
    box-shadow: var(--pico-box-shadow);
    color: var(--pico-color);
@@ -556,12 +569,12 @@
 +img:not([height]) {
    max-width: 100%;
    height: auto;
- }
- 
-+img {
-+  border-style: none;
 +}
 +
++img {
++  border-style: none;
+ }
+ 
  :where(svg:not([fill])) {
    fill: currentColor;
  }
@@ -599,11 +612,9 @@
    margin: 0;
    margin-bottom: var(--pico-spacing);
    border: 0;
- 
- label > :where(input, select, textarea) {
    margin-top: calc(var(--pico-spacing) * .25);
-+}
-+
+ }
+ 
 +:where(:scope), :host {
 +  --pico-icon-checkbox: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(255, 255, 255)' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
 +  --pico-icon-minus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(255, 255, 255)' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='5' y1='12' x2='19' y2='12'%3E%3C/line%3E%3C/svg%3E");
@@ -614,9 +625,11 @@
 +  --pico-switch-checked-background-color: var(--pico-primary-background);
 +  --pico-switch-color: #fff;
 +  --pico-switch-thumb-box-shadow: 0 0 0 #0000;
- }
- 
++}
++
  label:has([type="checkbox"], [type="radio"]) {
+   cursor: pointer;
+   width: fit-content;
    border: 0;
  }
  
