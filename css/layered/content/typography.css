@@ -60,8 +60,12 @@ h6 {
   --pico-color: var(--pico-h6-color);
 }
 
-:where(article, address, blockquote, dl, figure, form, ol, p, pre, table, ul) ~ :is(h1, h2, h3, h4, h5, h6) {
+:is(h1, h2, h3, h4, h5, h6) {
   margin-top: var(--pico-typography-spacing-top);
+
+  &:first-child, & + & {
+    margin-top: 0;
+  }
 }
 
 p, hgroup {

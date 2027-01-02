@@ -1,0 +1,51 @@
+@layer blades {
+.modal-is-open {
+  padding-right: var(--pico-scrollbar-width, 0px);
+  pointer-events: none;
+  touch-action: none;
+  overflow: hidden;
+
+  & dialog {
+    pointer-events: auto;
+    touch-action: auto;
+  }
+}
+
+:where(.modal-is-opening, .modal-is-closing) dialog {
+  &, :where(&, & > form) > article {
+    animation-timing-function: ease-in-out;
+    animation-fill-mode: both;
+  }
+
+  animation-name: modal-overlay;
+  animation-duration: .8s;
+
+  :where(&, & > form) > article {
+    animation-name: modal;
+    animation-duration: .2s;
+    animation-delay: .2s;
+  }
+}
+
+.modal-is-closing dialog {
+  &, :where(&, & > form) > article {
+    animation-direction: reverse;
+    animation-delay: 0s;
+  }
+}
+
+@keyframes modal-overlay {
+  from {
+    backdrop-filter: none;
+    background-color: #0000;
+  }
+}
+
+@keyframes modal {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+}
+
+}
